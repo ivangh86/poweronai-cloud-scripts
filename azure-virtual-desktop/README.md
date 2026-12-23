@@ -7,6 +7,8 @@ Los scripts que aparecen en la serie [Azure Virtual Desktop paso a paso](https:/
 | 1 | [Comprobar las URL del agente](01-comprobar-url-agente.ps1) | Comprueba si el host llega a las direcciones que necesita el servicio. No cambia nada | [Ver](https://youtu.be/1cZwYhoz7Jg) |
 | 2 | [Configurar FSLogix](02-configurar-fslogix.ps1) | Hace que el host guarde los perfiles en una carpeta de Azure Files: activa el vale de Kerberos de Microsoft Entra, FSLogix y las exclusiones de Microsoft Defender | |
 | 3 | [Comprobar FSLogix](03-comprobar-fslogix.ps1) | Muestra la versión de Windows y de FSLogix, los servicios y los ajustes. No cambia nada | |
+| 4 | [Imagen: instalar la aplicación](04-imagen-instalar-aplicacion.ps1) | Ejemplo de aplicación propia dentro de una imagen personalizada: copia la aplicación de ventas ficticia de la serie y evita la pantalla de bienvenida de Microsoft Edge | |
+| 5 | [Imagen: configurar FSLogix](05-imagen-configurar-fslogix.ps1) | Deja FSLogix y las exclusiones de Microsoft Defender dentro de la imagen. El vale de Kerberos lo añade el script integrado «Habilitar FSLogix con Kerberos» | |
 
 Están en el orden de la serie, y se añadirán más. Donde hay que poner un dato tuyo, el script lo dice al principio.
 
@@ -25,12 +27,17 @@ Están en el orden de la serie, y se añadirán más. Donde hay que poner un dat
 - **`DeleteLocalProfileWhenVHDShouldApply` borra el perfil local del usuario en ese host cuando entra.** Si hay algo que conservar, cópialo antes o quita esa línea.
 - Pruébalo primero en un host sin usuarios.
 
+## Los scripts de la imagen
+
+`04` y `05` no se ejecutan en un host: se añaden como scripts propios en la plantilla de imagen personalizada de Azure Virtual Desktop. Súbelos a un contenedor privado de tu cuenta de almacenamiento y da a la identidad de la plantilla el rol **Lector de datos de Storage Blob** sobre ese contenedor. En `05`, cambia antes `TU-CUENTA`.
+
 Un cambio hecho a mano en un host se pierde cuando el host se sustituye. Para que dure, llévalo a la imagen o aplícalo con Intune.
 
 ## Fuentes oficiales
 
 - [Direcciones que necesita Azure Virtual Desktop y herramienta de comprobación](https://learn.microsoft.com/en-us/azure/virtual-desktop/required-fqdn-endpoint)
 - [Contenedores de perfiles de FSLogix](https://learn.microsoft.com/en-us/fslogix/configure-profile-container-tutorial)
+- [Plantillas de imagen personalizadas](https://learn.microsoft.com/en-us/azure/virtual-desktop/create-custom-image-templates)
 - [Ajustes de FSLogix](https://learn.microsoft.com/en-us/fslogix/reference-configuration-settings)
 - [Requisitos y exclusiones del antivirus](https://learn.microsoft.com/en-us/fslogix/overview-prerequisites)
 
