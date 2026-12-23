@@ -13,6 +13,10 @@ Los scripts que aparecen en la serie [Azure Virtual Desktop paso a paso](https:/
 | 7 | [Comprobar Office, OneDrive y Teams](07-comprobar-office.ps1) | Muestra en un host las versiones y los ajustes anteriores, y qué usuarios tienen ya su licencia de Office. No cambia nada | |
 | 8 | [Imagen: Windows en español](08-imagen-idioma-espanol.ps1) | Instala el español en Windows 11 y lo pone como idioma, formatos y teclado, también en la pantalla de inicio de sesión y para los usuarios nuevos. Sesión única y multisesión. **Pendiente de probar** | |
 | 9 | [Imagen: Office en español](09-imagen-instalar-office.ps1) | Si la imagen no trae Microsoft 365 Apps, lo instala en español e inglés, y añade Teams si falta. Si ya lo trae, solo le añade el español. No instala OneDrive: lo hace `06`. **Pendiente de probar** | |
+| 10 | [Imagen: instalar una aplicación](10-imagen-instalar-app.ps1) | Plantilla para instalar cualquier aplicación; el ejemplo es Notepad++. Comprueba la huella del instalador, instala sin ventanas y se para si algo falla. **Pendiente de probar** | |
+| 11 | [Imagen: políticas y registro](11-imagen-politicas.ps1) | Plantilla para llevar a la imagen políticas y ajustes del registro, de la máquina y de los usuarios nuevos. **Pendiente de probar** | |
+| 12 | [Probar los scripts antes de compilar](12-probar-scripts-imagen.ps1) | Ejecuta los scripts de la imagen, en orden, en una máquina de prueba, y dice cuál falla y por qué. **Pendiente de probar** | |
+| 13 | [Validar la imagen](13-validar-imagen.ps1) | Comprueba que está todo lo que tiene que estar y, si no, termina con error. No cambia nada. **Pendiente de probar** | |
 
 Están en el orden de la serie, y se añadirán más. Donde hay que poner un dato tuyo, el script lo dice al principio.
 
@@ -33,7 +37,7 @@ Están en el orden de la serie, y se añadirán más. Donde hay que poner un dat
 
 ## Los scripts de la imagen
 
-`04`, `05`, `06`, `08` y `09` no se ejecutan en un host: se añaden como scripts propios en la plantilla de imagen personalizada de Azure Virtual Desktop. Súbelos a un contenedor privado de tu cuenta de almacenamiento y da a la identidad de la plantilla el rol **Lector de datos de Storage Blob** sobre ese contenedor. En `05`, cambia antes `TU-CUENTA`.
+`04`, `05`, `06`, `08`, `09`, `10` y `11` no se ejecutan en un host: se añaden como scripts propios en la plantilla de imagen personalizada de Azure Virtual Desktop. Súbelos a un contenedor privado de tu cuenta de almacenamiento y da a la identidad de la plantilla el rol **Lector de datos de Storage Blob** sobre ese contenedor. En `05`, cambia antes `TU-CUENTA`.
 
 `06` necesita que la imagen tenga ya Microsoft 365 Apps y Teams: porque la de partida los incluye, como las de Marketplace con Microsoft 365, o porque antes se ha ejecutado `09`. Si quieres llevar Escritorio, Documentos e Imágenes a OneDrive, escribe el identificador de tu inquilino en `$inquilino`; si lo dejas vacío, no se cambia nada de eso. El mes de caché de Outlook solo llega a usuarios nuevos: para quien ya tiene perfil, usa una directiva o Intune.
 
@@ -48,6 +52,27 @@ El orden en la plantilla es: `08`, un reinicio, `09` y `06`.
 
 Un cambio hecho a mano en un host se pierde cuando el host se sustituye. Para que dure, llévalo a la imagen o aplícalo con Intune.
 
+## Cambiar la imagen sin compilar a ciegas
+
+> `10`, `11`, `12` y `13` todavía no se han probado en una máquina. Pruébalos antes de usarlos.
+
+Una compilación tarda, y si un script falla se pierde entera. Por eso los scripts se prueban antes en una máquina de usar y tirar:
+
+1. **Cambia el script.** En `10`, los datos del principio; en `11`, las listas. Añade a `13` lo que tenga que quedar en la imagen.
+2. **Crea una máquina de prueba** con la misma imagen de partida que la plantilla: el mismo Windows y la misma edición. No uses un host con usuarios.
+3. **Ejecuta `12`** con «Ejecutar comando», con las direcciones de tus scripts en el orden de la plantilla. Si alguno falla, corrígelo y empieza con una máquina limpia: lo que dejó el intento anterior puede ocultar un error.
+4. **Reinicia y ejecuta `13`.**
+5. **Crea una plantilla nueva** importando la anterior, y pon `13` como último script.
+6. **Compila**, y prueba la versión en un solo host antes de actualizar el resto.
+
+Tres cosas que conviene saber:
+
+- **Una plantilla ya creada no se puede modificar, y guarda su copia de los scripts.** Si cambias un script en el contenedor, la plantilla anterior sigue usando el antiguo: hay que crear otra.
+- «Ejecutar comando» trabaja como sistema, no admite preguntas en pantalla, enseña solo el final de la salida y se corta a los 90 minutos.
+- La máquina de prueba no cubre todo: ni las actualizaciones de Windows, ni los scripts integrados, ni el paso final que prepara la imagen para copiarla. Para eso está el host de prueba.
+
+Los ajustes de `11` se escriben en el registro, así que no aparecen en el Editor de directivas de grupo local. Si una directiva de dominio o de Intune cambia lo mismo, manda la directiva. Para contraseñas, derechos de usuario o auditoría hace falta otra herramienta, como LGPO, de Microsoft.
+
 ## Fuentes oficiales
 
 - [Direcciones que necesita Azure Virtual Desktop y herramienta de comprobación](https://learn.microsoft.com/en-us/azure/virtual-desktop/required-fqdn-endpoint)
@@ -56,6 +81,10 @@ Un cambio hecho a mano en un host se pierde cuando el host se sustituye. Para qu
 - [Idiomas en Windows 11 para Azure Virtual Desktop](https://learn.microsoft.com/en-us/azure/virtual-desktop/windows-11-language-packs)
 - [Office en una imagen de Azure Virtual Desktop](https://learn.microsoft.com/en-us/azure/virtual-desktop/install-office-on-wvd-master-image)
 - [Idiomas de Microsoft 365 Apps](https://learn.microsoft.com/en-us/microsoft-365-apps/deploy/overview-deploying-languages-microsoft-365-apps)
+- [Consejos para crear imágenes de Windows con VM Image Builder](https://learn.microsoft.com/en-us/azure/virtual-machines/windows/image-builder-virtual-desktop#tips-for-building-windows-images)
+- [Solucionar problemas de VM Image Builder](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/image-builder-troubleshoot)
+- [Ejecutar comando en una máquina virtual](https://learn.microsoft.com/en-us/azure/virtual-machines/windows/run-command)
+- [LGPO y el kit de cumplimiento de seguridad](https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10)
 - [Activación compartida de Microsoft 365 Apps](https://learn.microsoft.com/en-us/microsoft-365-apps/licensing-activation/overview-shared-computer-activation)
 - [Teams en Azure Virtual Desktop](https://learn.microsoft.com/en-us/azure/virtual-desktop/teams-on-avd)
 - [Ajustes de FSLogix](https://learn.microsoft.com/en-us/fslogix/reference-configuration-settings)
