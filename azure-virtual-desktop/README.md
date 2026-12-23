@@ -32,8 +32,9 @@ Están en el orden de la serie, y se añadirán más. Donde hay que poner un dat
 - Los hosts están unidos a Microsoft Entra y tienen FSLogix instalado en su ruta habitual.
 - La cuenta de almacenamiento tiene activado Kerberos en Microsoft Entra, y los usuarios tienen permiso sobre la carpeta.
 - Si los usuarios son solo de nube, Windows tiene que cumplir una versión mínima: consulta la [página de Microsoft](https://learn.microsoft.com/es-es/azure/storage/files/storage-files-identity-auth-hybrid-identities-enable).
-- **`DeleteLocalProfileWhenVHDShouldApply` borra el perfil local del usuario en ese host cuando entra.** Si hay algo que conservar, cópialo antes o quita esa línea.
-- Pruébalo primero en un host sin usuarios.
+- **`DeleteLocalProfileWhenVHDShouldApply` borra el perfil local del usuario en ese host cuando entra.** Si hay algo que conservar, cópialo antes. Si quitas esa línea no se borra nada, pero FSLogix sigue usando el perfil local en ese host, y ese perfil no viaja.
+- El script se para sin cambiar nada si FSLogix no está instalado o si el host no llega a tu cuenta por el puerto 445. No detecta una errata en el nombre de la carpeta ni permisos que falten.
+- Pruébalo primero en un host sin usuarios. Las comprobaciones previas y la lista de exclusiones se han actualizado con la documentación de Microsoft, y esa versión todavía no se ha probado en un host.
 
 ## Los scripts de la imagen
 
