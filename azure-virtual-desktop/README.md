@@ -11,6 +11,8 @@ Los scripts que aparecen en la serie [Azure Virtual Desktop paso a paso](https:/
 | 5 | [Imagen: configurar FSLogix](05-imagen-configurar-fslogix.ps1) | Deja FSLogix y las exclusiones de Microsoft Defender dentro de la imagen. El vale de Kerberos lo añade el script integrado «Habilitar Kerberos y Azure AD» | |
 | 6 | [Imagen: configurar Office, OneDrive y Teams](06-imagen-configurar-office.ps1) | Sobre una imagen que ya trae Microsoft 365 Apps: activación compartida, sin actualizaciones automáticas, un mes de caché de Outlook para usuarios nuevos, OneDrive por máquina con inicio de sesión automático y Teams preparado para Azure Virtual Desktop | |
 | 7 | [Comprobar Office, OneDrive y Teams](07-comprobar-office.ps1) | Muestra en un host las versiones y los ajustes anteriores, y qué usuarios tienen ya su licencia de Office. No cambia nada | |
+| 8 | [Imagen: Windows en español](08-imagen-idioma-espanol.ps1) | Instala el español en Windows 11 y lo pone como idioma, formatos y teclado, también en la pantalla de inicio de sesión y para los usuarios nuevos. Sesión única y multisesión. **Pendiente de probar** | |
+| 9 | [Imagen: Office en español](09-imagen-instalar-office.ps1) | Si la imagen no trae Microsoft 365 Apps, lo instala en español e inglés, y añade Teams si falta. Si ya lo trae, solo le añade el español. No instala OneDrive: lo hace `06`. **Pendiente de probar** | |
 
 Están en el orden de la serie, y se añadirán más. Donde hay que poner un dato tuyo, el script lo dice al principio.
 
@@ -31,9 +33,18 @@ Están en el orden de la serie, y se añadirán más. Donde hay que poner un dat
 
 ## Los scripts de la imagen
 
-`04`, `05` y `06` no se ejecutan en un host: se añaden como scripts propios en la plantilla de imagen personalizada de Azure Virtual Desktop. Súbelos a un contenedor privado de tu cuenta de almacenamiento y da a la identidad de la plantilla el rol **Lector de datos de Storage Blob** sobre ese contenedor. En `05`, cambia antes `TU-CUENTA`.
+`04`, `05`, `06`, `08` y `09` no se ejecutan en un host: se añaden como scripts propios en la plantilla de imagen personalizada de Azure Virtual Desktop. Súbelos a un contenedor privado de tu cuenta de almacenamiento y da a la identidad de la plantilla el rol **Lector de datos de Storage Blob** sobre ese contenedor. En `05`, cambia antes `TU-CUENTA`.
 
-`06` necesita una imagen de partida que ya incluya Microsoft 365 Apps y Teams, como las de Marketplace con Microsoft 365. Si quieres llevar Escritorio, Documentos e Imágenes a OneDrive, escribe el identificador de tu inquilino en `$inquilino`; si lo dejas vacío, no se cambia nada de eso. El mes de caché de Outlook solo llega a usuarios nuevos: para quien ya tiene perfil, usa una directiva o Intune.
+`06` necesita que la imagen tenga ya Microsoft 365 Apps y Teams: porque la de partida los incluye, como las de Marketplace con Microsoft 365, o porque antes se ha ejecutado `09`. Si quieres llevar Escritorio, Documentos e Imágenes a OneDrive, escribe el identificador de tu inquilino en `$inquilino`; si lo dejas vacío, no se cambia nada de eso. El mes de caché de Outlook solo llega a usuarios nuevos: para quien ya tiene perfil, usa una directiva o Intune.
+
+### Windows y Office en español, también en sesión única
+
+> `08` y `09` están escritos a partir de la documentación de Microsoft, pero todavía no se han probado en una imagen. Pruébalos antes de usarlos.
+
+El orden en la plantilla es: `08`, un reinicio, `09` y `06`.
+
+- El idioma de Windows llega a los usuarios nuevos. Quien ya tiene perfil conserva el suyo.
+- En `09`, `$compartido` vale `1` para máquinas que usan varias personas. En una máquina personal, ponlo a `0` y quita también de `06` la línea de `SharedComputerLicensing`, que la vuelve a activar.
 
 Un cambio hecho a mano en un host se pierde cuando el host se sustituye. Para que dure, llévalo a la imagen o aplícalo con Intune.
 
@@ -42,6 +53,9 @@ Un cambio hecho a mano en un host se pierde cuando el host se sustituye. Para qu
 - [Direcciones que necesita Azure Virtual Desktop y herramienta de comprobación](https://learn.microsoft.com/en-us/azure/virtual-desktop/required-fqdn-endpoint)
 - [Contenedores de perfiles de FSLogix](https://learn.microsoft.com/en-us/fslogix/configure-profile-container-tutorial)
 - [Plantillas de imagen personalizadas](https://learn.microsoft.com/en-us/azure/virtual-desktop/create-custom-image-templates)
+- [Idiomas en Windows 11 para Azure Virtual Desktop](https://learn.microsoft.com/en-us/azure/virtual-desktop/windows-11-language-packs)
+- [Office en una imagen de Azure Virtual Desktop](https://learn.microsoft.com/en-us/azure/virtual-desktop/install-office-on-wvd-master-image)
+- [Idiomas de Microsoft 365 Apps](https://learn.microsoft.com/en-us/microsoft-365-apps/deploy/overview-deploying-languages-microsoft-365-apps)
 - [Activación compartida de Microsoft 365 Apps](https://learn.microsoft.com/en-us/microsoft-365-apps/licensing-activation/overview-shared-computer-activation)
 - [Teams en Azure Virtual Desktop](https://learn.microsoft.com/en-us/azure/virtual-desktop/teams-on-avd)
 - [Ajustes de FSLogix](https://learn.microsoft.com/en-us/fslogix/reference-configuration-settings)
