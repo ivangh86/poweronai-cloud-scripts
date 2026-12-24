@@ -1,6 +1,10 @@
 # Ajusta Office, OneDrive y Teams dentro de la imagen de Azure Virtual Desktop.
 # Se ejecuta como administrador mientras se construye la imagen. Office, OneDrive y Teams ya vienen instalados.
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
+
+# 1: varias personas usan la misma maquina. 0: maquina personal, de una sola persona. Pon el mismo valor en 09
+$compartido = 1
 
 # Opcional: identificador del inquilino, para llevar Escritorio, Documentos e Imagenes a OneDrive
 $inquilino = ''
@@ -21,14 +25,20 @@ Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*', 
   Where-Object DisplayName -match 'WebRTC|Teams Meeting|Visual C\+\+|OneDrive|FSLogix' |
   ForEach-Object { "Instalado: $($_.DisplayName) $($_.DisplayVersion)" }
 
-# Office: activacion para equipos compartidos y sin actualizaciones automaticas
+# Office, maquina compartida: activacion para equipos compartidos y sin actualizaciones automaticas.
+# Maquina personal: activacion normal, y las actualizaciones siguen como las dejo la instalacion,
+# porque esa maquina no se sustituye cada mes por una con la imagen nueva.
 $office = 'HKLM:\SOFTWARE\Microsoft\Office\ClickToRun\Configuration'
 if (-not (Test-Path $office)) { throw 'Esta imagen no trae Microsoft 365 Apps.' }
-Poner $office SharedComputerLicensing '1' String
-$avisos = 'HKLM:\SOFTWARE\Policies\Microsoft\office\16.0\common\officeupdate'
-Poner $avisos enableautomaticupdates 0
-Poner $avisos hideupdatenotifications 1
-Poner $avisos hideenabledisableupdates 1
+if ($compartido) {
+  Poner $office SharedComputerLicensing '1' String
+  $avisos = 'HKLM:\SOFTWARE\Policies\Microsoft\office\16.0\common\officeupdate'
+  Poner $avisos enableautomaticupdates 0
+  Poner $avisos hideupdatenotifications 1
+  Poner $avisos hideenabledisableupdates 1
+} else {
+  Poner $office SharedComputerLicensing '0' String
+}
 
 # Outlook: un mes de correo y de calendario en la cache de cada usuario nuevo.
 # Quien ya tiene perfil conserva su ajuste: para esos usuarios, aplicalo con una directiva o con Intune.
@@ -54,20 +64,23 @@ Poner 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run' OneDrive "`"$onedriv
 Poner 'HKLM:\SOFTWARE\Policies\Microsoft\OneDrive' SilentAccountConfig 1
 if ($inquilino) { Poner 'HKLM:\SOFTWARE\Policies\Microsoft\OneDrive' KFMSilentOptIn $inquilino String }
 
-# Teams: se identifica como Azure Virtual Desktop y se actualiza con la imagen
+# Teams: se identifica como Azure Virtual Desktop. En una maquina compartida se actualiza con la imagen
 if (-not (Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq 'MSTeams')) { throw 'Teams no esta en la imagen.' }
 $teams = 'HKLM:\SOFTWARE\Microsoft\Teams'
 Poner $teams IsWVDEnvironment 1
-Poner $teams disableAutoUpdate 1
+if ($compartido) {
+  Poner $teams disableAutoUpdate 1
 
-# Complemento de reuniones de Teams para Outlook: sin actualizacion automatica hay que instalarlo aqui
-$paquete = (Get-AppxPackage -AllUsers MSTeams | Sort-Object { [version]$_.Version } | Select-Object -Last 1).InstallLocation
-if (-not $paquete) { throw 'No se encuentra la carpeta de Teams.' }
-$msi = "$paquete\MicrosoftTeamsMeetingAddinInstaller.msi"
-$version = (Get-AppLockerFileInformation -Path $msi).Publisher.BinaryVersion
-$destino = "${env:ProgramFiles(x86)}\Microsoft\TeamsMeetingAdd-in\$version\"
-if (-not (Test-Path $destino)) {
-  $p = Start-Process msiexec.exe "/i `"$msi`" ALLUSERS=1 /qn /norestart TARGETDIR=`"$destino`"" -Wait -PassThru
-  if ($p.ExitCode -notin 0, 3010) { throw "El complemento de reuniones ha fallado: $($p.ExitCode)" }
+  # Complemento de reuniones de Teams para Outlook: sin actualizacion automatica hay que instalarlo aqui.
+  # En una maquina personal lo instala y lo actualiza el propio Teams.
+  $paquete = (Get-AppxPackage -AllUsers MSTeams | Sort-Object { [version]$_.Version } | Select-Object -Last 1).InstallLocation
+  if (-not $paquete) { throw 'No se encuentra la carpeta de Teams.' }
+  $msi = "$paquete\MicrosoftTeamsMeetingAddinInstaller.msi"
+  $version = (Get-AppLockerFileInformation -Path $msi).Publisher.BinaryVersion
+  $destino = "${env:ProgramFiles(x86)}\Microsoft\TeamsMeetingAdd-in\$version\"
+  if (-not (Test-Path $destino)) {
+    $p = Start-Process msiexec.exe "/i `"$msi`" ALLUSERS=1 /qn /norestart TARGETDIR=`"$destino`"" -Wait -PassThru
+    if ($p.ExitCode -notin 0, 3010) { throw "El complemento de reuniones ha fallado: $($p.ExitCode)" }
+  }
 }
-'Office, OneDrive y Teams configurados en la imagen.'
+"Office, OneDrive y Teams configurados en la imagen. Maquina $(if ($compartido) { 'compartida' } else { 'personal' })."

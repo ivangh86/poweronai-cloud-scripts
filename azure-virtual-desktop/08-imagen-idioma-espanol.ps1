@@ -1,7 +1,8 @@
 # Pone Windows 11 en espanol dentro de la imagen. Sirve para sesion unica y para multisesion.
 # Se ejecuta como administrador mientras se construye la imagen y despues hay que reiniciar.
-# Llega a los usuarios nuevos: quien ya tiene perfil conserva su idioma.
+# Llega a los usuarios nuevos: quien ya tiene perfil conserva sus formatos, su teclado y el idioma que haya elegido.
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
 $idioma = 'es-ES'
 
 # Que Windows no borre el idioma por no usarse, ni lo toque mientras se instala
@@ -31,7 +32,9 @@ try {
       Start-Sleep -Seconds 30
     }
   }
-  if (-not (Get-InstalledLanguage -Language $idioma)) { throw "No se ha instalado $idioma." }
+  # Puede quedar a medias: con funciones del idioma, pero sin el paquete que traduce los menus
+  $instalado = Get-InstalledLanguage -Language $idioma
+  if (-not $instalado -or "$($instalado.LanguagePacks)" -eq 'None') { throw "No se ha instalado $idioma." }
 
   # Idioma de Windows, formatos, teclado y pais
   Set-SystemPreferredUILanguage -Language $idioma

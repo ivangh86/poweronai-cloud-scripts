@@ -3,9 +3,13 @@
 # Si ya lo trae, solo le anade el espanol.
 # Se ejecuta como administrador, despues del idioma de Windows y antes de configurar Office.
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
 
-# 1: varias personas usan la misma maquina. 0: maquina personal, de una sola persona
+# 1: varias personas usan la misma maquina. 0: maquina personal, de una sola persona. Pon el mismo valor en 06
 $compartido = 1
+
+# La maquina compartida se actualiza con la imagen de cada mes; la personal, por su cuenta
+$actualizar = if ($compartido) { 'FALSE' } else { 'TRUE' }
 
 $carpeta = Join-Path $env:TEMP 'office'
 New-Item $carpeta -ItemType Directory -Force | Out-Null
@@ -24,7 +28,8 @@ $clave = 'HKLM:\SOFTWARE\Microsoft\Office\ClickToRun\Configuration'
 $traiaOffice = (Get-ItemProperty $clave -ErrorAction SilentlyContinue).ProductReleaseIds -match 'O365'
 
 if ($traiaOffice) {
-  # Solo el idioma: usa la misma arquitectura y el mismo canal que el Office instalado
+  # Solo el idioma: usa la misma arquitectura y el mismo canal que el Office instalado.
+  # De paso puede actualizar Office a la ultima version de ese canal
   $xml = @'
 <Configuration>
   <Add>
@@ -36,7 +41,7 @@ if ($traiaOffice) {
 </Configuration>
 '@
 } else {
-  # Office completo. El primer idioma es el de los accesos directos y los menus
+  # Office completo. El primer idioma es el de los accesos directos y los menus del boton derecho
   $xml = @"
 <Configuration>
   <Add OfficeClientEdition="64" Channel="MonthlyEnterprise">
@@ -50,7 +55,7 @@ if ($traiaOffice) {
     </Product>
   </Add>
   <RemoveMSI />
-  <Updates Enabled="FALSE" />
+  <Updates Enabled="$actualizar" />
   <Display Level="None" AcceptEULA="TRUE" />
   <Property Name="FORCEAPPSHUTDOWN" Value="TRUE" />
   <Property Name="SharedComputerLicensing" Value="$compartido" />
@@ -65,16 +70,17 @@ $setup = Descargar 'https://officecdn.microsoft.com/pr/wsus/setup.exe' 'setup.ex
 $p = Start-Process $setup "/configure `"$configuracion`"" -Wait -PassThru
 if ($p.ExitCode -ne 0) { throw "La instalacion de Office ha fallado: $($p.ExitCode)" }
 
-# 3082 es la carpeta de los textos de Office en espanol de Espana
-if (-not (Test-Path "$env:ProgramFiles\Microsoft Office\root\Office16\3082")) { throw 'Office no ha quedado en espanol.' }
+# 3082 es la carpeta de los textos de Office en espanol de Espana. Root va con mayuscula por si "Ejecutar comando" lee la barra y la r como un salto
+if (-not (Test-Path "$env:ProgramFiles\Microsoft Office\Root\Office16\3082")) { throw 'Office no ha quedado en espanol.' }
 
-# Teams: se instala para todos los usuarios si la imagen no lo trae
-if (-not (Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq 'MSTeams')) {
-  $teams = Descargar 'https://go.microsoft.com/fwlink/?linkid=2243204' 'teamsbootstrapper.exe'
-  Start-Process $teams '-p' -Wait
-  if (-not (Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq 'MSTeams')) { throw 'Teams no ha quedado instalado.' }
-}
+# Teams, para todos los usuarios. Se ejecuta aunque la imagen ya lo traiga, porque puede traer una version antigua
+$teams = Descargar 'https://go.microsoft.com/fwlink/?linkid=2243204' 'teamsbootstrapper.exe'
+$p = Start-Process $teams '-p' -Wait -PassThru
+$paquete = Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq 'MSTeams'
+if (-not $paquete) { throw "Teams no ha quedado instalado: $($p.ExitCode)" }
+"Teams $($paquete.Version) - codigo del instalador: $($p.ExitCode)"
 
-Remove-Item $carpeta -Recurse -Force
+# Si algun archivo sigue en uso, no es motivo para parar la compilacion
+Remove-Item $carpeta -Recurse -Force -ErrorAction SilentlyContinue
 $office = Get-ItemProperty $clave
 "Office $($office.VersionToReport) en espanol. Ya venia instalado: $([bool]$traiaOffice)"

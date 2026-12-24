@@ -9,10 +9,10 @@ Los scripts que aparecen en la serie [Azure Virtual Desktop paso a paso](https:/
 | 3 | [Comprobar FSLogix](03-comprobar-fslogix.ps1) | Muestra la versión de Windows y de FSLogix, los servicios y los ajustes. No cambia nada | [Ver](https://youtu.be/U6UfHFZ74QE) |
 | 4 | [Imagen: instalar la aplicación](04-imagen-instalar-aplicacion.ps1) | Ejemplo de aplicación propia dentro de una imagen personalizada: copia la aplicación de ventas ficticia de la serie y evita la pantalla de bienvenida de Microsoft Edge | [Ver](https://youtu.be/l8WFFCWjUWE) |
 | 5 | [Imagen: configurar FSLogix](05-imagen-configurar-fslogix.ps1) | Deja FSLogix y las exclusiones de Microsoft Defender dentro de la imagen. El vale de Kerberos lo añade el script integrado «Habilitar Kerberos y Azure AD» | [Ver](https://youtu.be/l8WFFCWjUWE) |
-| 6 | [Imagen: configurar Office, OneDrive y Teams](06-imagen-configurar-office.ps1) | Sobre una imagen que ya trae Microsoft 365 Apps: activación compartida, sin actualizaciones automáticas, un mes de caché de Outlook para usuarios nuevos, OneDrive por máquina con inicio de sesión automático y Teams preparado para Azure Virtual Desktop | [Ver](https://youtu.be/rI5D44Kq7D4) |
+| 6 | [Imagen: configurar Office, OneDrive y Teams](06-imagen-configurar-office.ps1) | Sobre una imagen que ya tiene Microsoft 365 Apps, para máquina compartida o personal (`$compartido`): activación, actualizaciones, un mes de caché de Outlook para usuarios nuevos, OneDrive por máquina con inicio de sesión automático y Teams preparado para Azure Virtual Desktop | [Ver](https://youtu.be/rI5D44Kq7D4) |
 | 7 | [Comprobar Office, OneDrive y Teams](07-comprobar-office.ps1) | Muestra en un host las versiones y los ajustes anteriores, y qué usuarios tienen ya su licencia de Office. No cambia nada | [Ver](https://youtu.be/rI5D44Kq7D4) |
-| 8 | [Imagen: Windows en español](08-imagen-idioma-espanol.ps1) | Instala el español en Windows 11 y lo pone como idioma, formatos y teclado, también en la pantalla de inicio de sesión y para los usuarios nuevos. Sesión única y multisesión. **Pendiente de probar** | |
-| 9 | [Imagen: Office en español](09-imagen-instalar-office.ps1) | Si la imagen no trae Microsoft 365 Apps, lo instala en español e inglés, y añade Teams si falta. Si ya lo trae, solo le añade el español. No instala OneDrive: lo hace `06`. **Pendiente de probar** | |
+| 8 | [Imagen: Windows en español](08-imagen-idioma-espanol.ps1) | Instala el español en Windows 11 y lo pone como idioma, formatos y teclado, también en la pantalla de inicio de sesión y para los usuarios nuevos. Sesión única y multisesión. | [Ver](https://youtu.be/73QGk8xFX2E) |
+| 9 | [Imagen: Office en español](09-imagen-instalar-office.ps1) | Si la imagen no trae Microsoft 365 Apps, lo instala en español e inglés, y también Teams. Si ya lo trae, le añade el español y puede actualizarlo. No instala OneDrive: lo hace `06`. | [Ver](https://youtu.be/73QGk8xFX2E) |
 | 10 | [Imagen: instalar una aplicación](10-imagen-instalar-app.ps1) | Plantilla para instalar cualquier aplicación; el ejemplo es Notepad++. Comprueba la huella del instalador, instala sin ventanas y se para si algo falla. | [Ver](https://youtu.be/aPO4BmOSIa8) |
 | 11 | [Imagen: políticas y registro](11-imagen-politicas.ps1) | Plantilla para llevar a la imagen políticas y ajustes del registro, de la máquina y de los usuarios nuevos. | [Ver](https://youtu.be/aPO4BmOSIa8) |
 | 12 | [Probar los scripts antes de compilar](12-probar-scripts-imagen.ps1) | Ejecuta los scripts de la imagen, en orden, en una máquina de prueba, y dice cuál falla y por qué. | [Ver](https://youtu.be/aPO4BmOSIa8) |
@@ -45,12 +45,14 @@ Están en el orden de la serie, y se añadirán más. Donde hay que poner un dat
 
 ### Windows y Office en español, también en sesión única
 
-> `08` y `09` están escritos a partir de la documentación de Microsoft, pero todavía no se han probado en una imagen. Pruébalos antes de usarlos.
+> `08`, `09` y `06` están probados en una imagen de Windows 11 Enterprise de sesión única, sin Office de partida y con `$compartido` a `0`. No se han probado añadir el español a una imagen que ya trae Office ni esta versión de los scripts en una máquina compartida: pruébalo antes de usarlo.
 
 El orden en la plantilla es: `08`, un reinicio, `09` y `06`.
 
-- El idioma de Windows llega a los usuarios nuevos. Quien ya tiene perfil conserva el suyo.
-- En `09`, `$compartido` vale `1` para máquinas que usan varias personas. En una máquina personal, ponlo a `0` y quita también de `06` la línea de `SharedComputerLicensing`, que la vuelve a activar.
+- El idioma de Windows llega a los usuarios nuevos. Quien ya tiene perfil conserva sus formatos, su teclado y el idioma que haya elegido; puede que tenga que elegir el español en Configuración.
+- Microsoft recomienda volver a instalar la última actualización acumulativa después de añadir un idioma. Los scripts no lo hacen.
+- Los scripts no cambian la zona horaria.
+- `$compartido` está al principio de `09` y de `06`, y tiene que llevar el mismo valor en los dos: `1` si la máquina la usan varias personas, `0` si es de una sola. De fábrica vale `1`.
 
 Un cambio hecho a mano en un host se pierde cuando el host se sustituye. Para que dure, llévalo a la imagen o aplícalo con Intune.
 
