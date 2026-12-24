@@ -59,5 +59,7 @@ foreach ($archivo in $pasos) {
     exit 1
   }
   "BIEN   $(Split-Path $archivo -Leaf)  $minutos min"
+  # Si el script habla de reiniciar, se ensena aqui: en la plantilla hay que marcar "Agregar reinicio" en ese paso
+  Get-Content "$archivo.log" | Where-Object { $_ -match 'reinici|restart|reboot' } | ForEach-Object { "AVISO  $_" }
 }
 "Todos los scripts han terminado bien. Reinicia la maquina y ejecuta 13-validar-imagen.ps1. Registros en $carpeta"

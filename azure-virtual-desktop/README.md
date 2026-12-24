@@ -56,13 +56,13 @@ Un cambio hecho a mano en un host se pierde cuando el host se sustituye. Para qu
 
 ## Cambiar la imagen sin compilar a ciegas
 
-> `10`, `11`, `12` y `13` todavía no se han probado en una máquina. Pruébalos antes de usarlos.
+> `10`, `11`, `12` y `13` están probados en una máquina de laboratorio con Windows 11. Con tu aplicación y tus políticas, pruébalos antes de compilar.
 
 Una compilación tarda, y si un script falla se pierde entera. Por eso los scripts se prueban antes en una máquina de usar y tirar:
 
 1. **Cambia el script.** En `10`, los datos del principio; en `11`, las listas. Añade a `13` lo que tenga que quedar en la imagen.
 2. **Crea una máquina de prueba** con la misma imagen de partida que la plantilla: el mismo Windows y la misma edición. No uses un host con usuarios.
-3. **Ejecuta `12`** con «Ejecutar comando», con las direcciones de tus scripts en el orden de la plantilla. Si alguno falla, corrígelo y empieza con una máquina limpia: lo que dejó el intento anterior puede ocultar un error.
+3. **Ejecuta `12`** con «Ejecutar comando», con las direcciones de tus scripts en el orden de la plantilla. Si alguno falla, corrígelo y empieza con una máquina limpia: lo que dejó el intento anterior puede ocultar un error. Si sale `AVISO  Falta reiniciar`, marca «Agregar reinicio» en ese paso de la plantilla.
 4. **Reinicia y ejecuta `13`.**
 5. **Crea una plantilla nueva** importando la anterior, y pon `13` como último script.
 6. **Compila**, y prueba la versión en un solo host antes de actualizar el resto.
