@@ -17,7 +17,7 @@ Los scripts que aparecen en la serie [Azure Virtual Desktop paso a paso](https:/
 | 11 | [Imagen: políticas y registro](11-imagen-politicas.ps1) | Plantilla para llevar a la imagen políticas y ajustes del registro, de la máquina y de los usuarios nuevos. | |
 | 12 | [Probar los scripts antes de compilar](12-probar-scripts-imagen.ps1) | Ejecuta los scripts de la imagen, en orden, en una máquina de prueba, y dice cuál falla y por qué. | |
 | 13 | [Validar la imagen](13-validar-imagen.ps1) | Comprueba que está todo lo que tiene que estar y, si no, termina con error. No cambia nada. | |
-| 14 | [Comprobar un host creado con la imagen](14-comprobar-host-imagen.ps1) | Muestra en un host nuevo si han llegado la aplicación, Kerberos, FSLogix, el acceso a la cuenta por el puerto 445 y las exclusiones de Microsoft Defender. No cambia nada. Cambia antes `TU-CUENTA` y la ruta de la aplicación | |
+| 14 | [Comprobar un host creado con la imagen](14-comprobar-host-imagen.ps1) | Muestra en un host nuevo si han llegado la aplicación, Kerberos, FSLogix, el acceso a la cuenta por el puerto 445 y las exclusiones de Microsoft Defender. No cambia nada. Cambia antes `TU-CUENTA` y la ruta de la aplicación | [Ver](https://youtu.be/S-RHTypkm1A) |
 
 Están en el orden de la serie, y se añadirán más. Donde hay que poner un dato tuyo, el script lo dice al principio.
 
