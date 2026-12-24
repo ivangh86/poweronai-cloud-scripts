@@ -32,7 +32,7 @@ function Resultado($bien, $texto) {
 foreach ($a in $archivos) { Resultado (Test-Path $a) $a }
 foreach ($m in $maquina) {
   $valor = (Get-ItemProperty $m.clave -ErrorAction SilentlyContinue).($m.nombre)
-  Resultado ($null -ne $valor -and $valor -eq $m.valor) "$($m.nombre): esperado $($m.valor), encontrado $valor"
+  Resultado ($null -ne $valor -and $valor -eq $m.valor) "$($m.nombre): esperado $($m.valor), encontrado $(if ($null -eq $valor) { 'nada' } else { $valor })"
 }
 foreach ($s in $servicios) { Resultado ([bool](Get-Service $s -ErrorAction SilentlyContinue)) "Servicio $s" }
 
@@ -45,7 +45,7 @@ if ($usuario) {
       $valor = $null
       $clave = [Microsoft.Win32.Registry]::LocalMachine.OpenSubKey("Revision\$($u.clave)")
       if ($clave) { $valor = $clave.GetValue($u.nombre); $clave.Close() }
-      Resultado ($null -ne $valor -and $valor -eq $u.valor) "Usuarios nuevos, $($u.nombre): esperado $($u.valor), encontrado $valor"
+      Resultado ($null -ne $valor -and $valor -eq $u.valor) "Usuarios nuevos, $($u.nombre): esperado $($u.valor), encontrado $(if ($null -eq $valor) { 'nada' } else { $valor })"
     }
   } finally {
     reg.exe unload HKLM\Revision | Out-Null
