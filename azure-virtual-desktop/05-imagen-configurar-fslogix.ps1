@@ -16,11 +16,12 @@ New-ItemProperty $perfiles VolumeType -Value vhdx -PropertyType String -Force | 
 New-ItemProperty $perfiles DeleteLocalProfileWhenVHDShouldApply -Value 1 -PropertyType DWord -Force | Out-Null
 New-ItemProperty $perfiles FlipFlopProfileDirectoryName -Value 1 -PropertyType DWord -Force | Out-Null
 
-# Exclusiones del antivirus
+# Exclusiones del antivirus. En C:\Users, el asterisco vale por la carpeta de cada usuario
 $apps = 'C:\Program Files\FSLogix\Apps'
 Add-MpPreference -ExclusionProcess "$apps\frxsvc.exe", "$apps\frxccds.exe"
 $rutas = "$apps\", 'C:\ProgramData\FSLogix\', "$apps\frxdrv.sys", "$apps\frxdrvvt.sys", "$apps\frxccd.sys",
-  '%TEMP%\*\*.VHD', '%TEMP%\*\*.VHDX', '%WINDIR%\TEMP\*\*.VHD', '%WINDIR%\TEMP\*\*.VHDX'
+  'C:\Users\*\AppData\Local\FSLogix\', 'C:\Users\*\AppData\Local\Temp\*\*.VHD*',
+  '%WINDIR%\TEMP\*\*.VHD', '%WINDIR%\TEMP\*\*.VHDX'
 foreach ($ext in 'VHD', 'VHDX') {
   $rutas += "$recurso\*\*.$ext"
   foreach ($fin in 'lock', 'meta', 'metadata') { $rutas += "$recurso\*\*.$ext.$fin" }
