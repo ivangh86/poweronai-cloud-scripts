@@ -3,6 +3,7 @@
 # Los ejecuta en orden, como sistema y sin ventanas, y se para en el primero que falle, igual que la compilacion.
 # NO lo uses en un host con usuarios: instala y cambia todo lo que digan los scripts.
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
 
 # Direcciones de tus scripts, en el mismo orden que en la plantilla
 $scripts = @(
@@ -44,10 +45,10 @@ $pasos = foreach ($url in $scripts) {
   $archivo
 }
 
-# Despues los ejecuta, uno a uno
+# Despues los ejecuta, uno a uno. Como en la compilacion, cuenta el codigo con el que termina cada uno
 foreach ($archivo in $pasos) {
   $inicio = Get-Date
-  $p = Start-Process powershell.exe "-NoProfile -NonInteractive -ExecutionPolicy Bypass -File `"$archivo`"" -Wait -PassThru -WindowStyle Hidden `
+  $p = Start-Process powershell.exe "-NoProfile -NonInteractive -ExecutionPolicy Bypass -Command `"& '$archivo'; exit `$LASTEXITCODE`"" -Wait -PassThru -WindowStyle Hidden `
     -RedirectStandardOutput "$archivo.log" -RedirectStandardError "$archivo.err"
   $minutos = [math]::Round(((Get-Date) - $inicio).TotalMinutes, 1)
   if ($p.ExitCode -ne 0) {
