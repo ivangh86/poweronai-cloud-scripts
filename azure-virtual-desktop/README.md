@@ -13,10 +13,10 @@ Los scripts que aparecen en la serie [Azure Virtual Desktop paso a paso](https:/
 | 7 | [Comprobar Office, OneDrive y Teams](07-comprobar-office.ps1) | Muestra en un host las versiones y los ajustes anteriores, y qué usuarios tienen ya su licencia de Office. No cambia nada | |
 | 8 | [Imagen: Windows en español](08-imagen-idioma-espanol.ps1) | Instala el español en Windows 11 y lo pone como idioma, formatos y teclado, también en la pantalla de inicio de sesión y para los usuarios nuevos. Sesión única y multisesión. **Pendiente de probar** | |
 | 9 | [Imagen: Office en español](09-imagen-instalar-office.ps1) | Si la imagen no trae Microsoft 365 Apps, lo instala en español e inglés, y añade Teams si falta. Si ya lo trae, solo le añade el español. No instala OneDrive: lo hace `06`. **Pendiente de probar** | |
-| 10 | [Imagen: instalar una aplicación](10-imagen-instalar-app.ps1) | Plantilla para instalar cualquier aplicación; el ejemplo es Notepad++. Comprueba la huella del instalador, instala sin ventanas y se para si algo falla. **Pendiente de probar** | |
-| 11 | [Imagen: políticas y registro](11-imagen-politicas.ps1) | Plantilla para llevar a la imagen políticas y ajustes del registro, de la máquina y de los usuarios nuevos. **Pendiente de probar** | |
-| 12 | [Probar los scripts antes de compilar](12-probar-scripts-imagen.ps1) | Ejecuta los scripts de la imagen, en orden, en una máquina de prueba, y dice cuál falla y por qué. **Pendiente de probar** | |
-| 13 | [Validar la imagen](13-validar-imagen.ps1) | Comprueba que está todo lo que tiene que estar y, si no, termina con error. No cambia nada. **Pendiente de probar** | |
+| 10 | [Imagen: instalar una aplicación](10-imagen-instalar-app.ps1) | Plantilla para instalar cualquier aplicación; el ejemplo es Notepad++. Comprueba la huella del instalador, instala sin ventanas y se para si algo falla. | |
+| 11 | [Imagen: políticas y registro](11-imagen-politicas.ps1) | Plantilla para llevar a la imagen políticas y ajustes del registro, de la máquina y de los usuarios nuevos. | |
+| 12 | [Probar los scripts antes de compilar](12-probar-scripts-imagen.ps1) | Ejecuta los scripts de la imagen, en orden, en una máquina de prueba, y dice cuál falla y por qué. | |
+| 13 | [Validar la imagen](13-validar-imagen.ps1) | Comprueba que está todo lo que tiene que estar y, si no, termina con error. No cambia nada. | |
 | 14 | [Comprobar un host creado con la imagen](14-comprobar-host-imagen.ps1) | Muestra en un host nuevo si han llegado la aplicación, Kerberos, FSLogix, el acceso a la cuenta por el puerto 445 y las exclusiones de Microsoft Defender. No cambia nada. Cambia antes `TU-CUENTA` y la ruta de la aplicación | |
 
 Están en el orden de la serie, y se añadirán más. Donde hay que poner un dato tuyo, el script lo dice al principio.
