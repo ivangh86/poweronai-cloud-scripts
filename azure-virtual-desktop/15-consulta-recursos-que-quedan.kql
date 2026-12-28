@@ -1,0 +1,9 @@
+// Lista las máquinas virtuales, los discos y las interfaces de red de un grupo de recursos,
+// para ver si ha quedado algo después de retirar un host. Solo lee: no cambia nada.
+// Se ejecuta en el portal de Azure, en Azure Resource Graph Explorer.
+// Cambia TU-GRUPO-DE-RECURSOS por el nombre del tuyo.
+resources
+| where resourceGroup =~ 'TU-GRUPO-DE-RECURSOS'
+| where type in~ ('microsoft.compute/virtualmachines', 'microsoft.compute/disks', 'microsoft.network/networkinterfaces')
+| project name, type
+| order by name asc

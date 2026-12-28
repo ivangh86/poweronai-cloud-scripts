@@ -18,6 +18,8 @@ Los scripts que aparecen en la serie [Azure Virtual Desktop paso a paso](https:/
 | 12 | [Probar los scripts antes de compilar](12-probar-scripts-imagen.ps1) | Ejecuta los scripts de la imagen, en orden, en una máquina de prueba, y dice cuál falla y por qué. | [Ver](https://youtu.be/aPO4BmOSIa8) |
 | 13 | [Validar la imagen](13-validar-imagen.ps1) | Comprueba que está todo lo que tiene que estar y, si no, termina con error. No cambia nada. | [Ver](https://youtu.be/aPO4BmOSIa8) |
 | 14 | [Comprobar un host creado con la imagen](14-comprobar-host-imagen.ps1) | Muestra en un host nuevo si han llegado la aplicación, Kerberos, FSLogix, el acceso a la cuenta por el puerto 445 y las exclusiones de Microsoft Defender. No cambia nada. Cambia antes `TU-CUENTA` y la ruta de la aplicación | [Ver](https://youtu.be/S-RHTypkm1A) |
+| 15 | [Consulta: qué recursos quedan](15-consulta-recursos-que-quedan.kql) | Lista las máquinas, los discos y las interfaces de red de un grupo de recursos, para ver si ha quedado algo después de retirar un host. No cambia nada | [Ver](https://youtu.be/kwX2mNNLhEE) |
+| 16 | [Consulta: versión de la imagen](16-consulta-version-imagen.kql) | Muestra de qué imagen y versión salió cada máquina, antes de borrar versiones antiguas. No cambia nada | [Ver](https://youtu.be/kwX2mNNLhEE) |
 
 Están en el orden de la serie, y se añadirán más. Donde hay que poner un dato tuyo, el script lo dice al principio.
 
@@ -27,6 +29,8 @@ Están en el orden de la serie, y se añadirán más. Donde hay que poner un dat
 2. En el portal de Azure, entra en la máquina virtual y abre **Operaciones → Ejecutar comando → RunPowerShellScript**.
 3. Pega el script. En `02-configurar-fslogix.ps1`, cambia `TU-CUENTA` por el nombre de tu cuenta de almacenamiento y, si tu carpeta no se llama `perfiles`, también ese nombre.
 4. Pulsa **Ejecutar**. Después de configurar FSLogix, reinicia la máquina.
+
+`15` y `16` no son scripts, sino consultas: en el portal, abre **Azure Resource Graph Explorer**, pega la consulta, cambia `TU-GRUPO-DE-RECURSOS` y ejecútala. Solo muestra los recursos que tu cuenta puede ver. Si acabas de borrar algo y aún sale, espera un poco y repítela.
 
 ## Antes de configurar FSLogix
 
@@ -79,6 +83,7 @@ Los ajustes de `11` se escriben en el registro, así que no aparecen en el Edito
 
 ## Fuentes oficiales
 
+- [Azure Resource Graph](https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview)
 - [Direcciones que necesita Azure Virtual Desktop y herramienta de comprobación](https://learn.microsoft.com/en-us/azure/virtual-desktop/required-fqdn-endpoint)
 - [Contenedores de perfiles de FSLogix](https://learn.microsoft.com/en-us/fslogix/configure-profile-container-tutorial)
 - [Plantillas de imagen personalizadas](https://learn.microsoft.com/en-us/azure/virtual-desktop/create-custom-image-templates)

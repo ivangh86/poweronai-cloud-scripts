@@ -1,0 +1,9 @@
+// Muestra de qué imagen de la galería, y de qué versión, salió cada máquina virtual de un grupo de recursos.
+// Solo lee: no cambia nada. Se ejecuta en el portal de Azure, en Azure Resource Graph Explorer.
+// Cambia TU-GRUPO-DE-RECURSOS por el nombre del tuyo.
+// Si una máquina no salió de una galería (por ejemplo, de Marketplace), imagen y versión quedan vacías.
+resources
+| where type =~ 'microsoft.compute/virtualmachines'
+| where resourceGroup =~ 'TU-GRUPO-DE-RECURSOS'
+| extend img = split(properties.storageProfile.imageReference.id, '/')
+| project equipo = properties.osProfile.computerName, imagen = img[10], version = img[12]
