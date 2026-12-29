@@ -29,3 +29,11 @@ Si los documentos no lo aclaran, termina con: «Escribe a Laura Martín, de pers
 ## Qué cambiar
 
 El nombre de la empresa, los temas y la persona de contacto.
+
+## Una frase más, después de examinarlo
+
+Es la que se añade en «¿Cómo sé que contesta bien? Veinte preguntas de golpe», para que no conteste con el sitio de otro trámite:
+
+```text
+Si un documento no dice dónde se pide algo, dilo, y no des el sitio de otro trámite.
+```
