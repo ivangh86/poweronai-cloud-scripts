@@ -4,6 +4,7 @@ Los scripts que aparecen en los vídeos del canal [PowerOnAI Cloud](https://www.
 
 | Serie | Carpeta | Vídeos |
 |---|---|---|
+| Copilot Studio paso a paso (canal [PowerOnAI](https://www.youtube.com/@poweronai)) | [copilot-studio](copilot-studio) | [Lista de YouTube](https://www.youtube.com/playlist?list=PLOuZ1fPB6yWc) |
 | Azure Virtual Desktop paso a paso | [azure-virtual-desktop](azure-virtual-desktop) | [Lista de YouTube](https://www.youtube.com/playlist?list=PLawRLeVVfiJM) |
 
 Los nombres de cuentas, carpetas y usuarios son de ejemplo: cada script indica al principio qué tienes que cambiar. Lee el script y pruébalo en un equipo sin usuarios antes de llevarlo a producción.
