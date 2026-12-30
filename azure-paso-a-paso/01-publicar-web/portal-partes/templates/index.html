@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal de partes · Albora Seguros</title>
+<style>
+  :root { --tinta: #16181d; --suave: #565c68; --linea: #dcdfe6; --azul: #1d4ed8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f5f6f9; color: var(--tinta); font: 18px/1.45 system-ui, sans-serif; }
+  header { background: #14213d; color: #fff; }
+  header div, main { max-width: 1120px; margin: auto; padding: 20px 24px; }
+  header strong { font-size: 22px; }
+  main { display: grid; grid-template-columns: 1fr 320px; gap: 24px; align-items: start; }
+  section { background: #fff; border: 1px solid var(--linea); border-radius: 12px; padding: 24px; }
+  h1, h2 { margin: 0 0 4px; line-height: 1.2; }
+  h1 { font-size: 30px; }
+  h2 { font-size: 22px; }
+  p { margin: 0 0 16px; color: var(--suave); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 11px 8px; border-top: 1px solid var(--linea); text-align: left; }
+  th { color: var(--suave); font-size: 15px; font-weight: 600; }
+  td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .estado { padding: 3px 10px; border-radius: 99px; background: #e8eaf0; font-size: 15px; font-weight: 600; }
+  .Abierto { background: #dbe6ff; color: #1a3fae; }
+  label { display: block; margin-top: 14px; font-weight: 600; }
+  input, select, button { width: 100%; min-height: 48px; margin-top: 6px; padding: 8px 12px; border: 1px solid #8b92a1; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+  button { margin-top: 22px; border: 0; background: var(--azul); color: #fff; font-weight: 600; cursor: pointer; }
+  :focus-visible { outline: 3px solid #8fb0ff; outline-offset: 2px; }
+  @media (max-width: 760px) {
+    header div, main { padding: 16px; }
+    main { grid-template-columns: 1fr; }
+    section { padding: 18px; }
+    thead { display: none; }
+    tr { display: grid; grid-template-columns: 1fr auto; padding: 12px 0; border-top: 1px solid var(--linea); }
+    td { padding: 2px 0; border: 0; }
+    td:nth-child(2) { grid-column: 1 / -1; grid-row: 1; font-weight: 600; }
+    td:nth-child(3), td:nth-child(4) { color: var(--suave); }
+    td:nth-child(4) { text-align: right; }
+    td:nth-child(5) { grid-row: 2; grid-column: 2; text-align: right; }
+  }
+</style>
+</head>
+<body>
+<header><div><strong>Albora Seguros</strong></div></header>
+<main>
+  <section>
+    <h1>Partes</h1>
+    <p>{{ abiertos }} abiertos de {{ partes|length }}</p>
+    <table>
+      <thead><tr><th>Número</th><th>Cliente</th><th>Provincia</th><th>Tipo</th><th>Estado</th></tr></thead>
+      <tbody>
+      {% for p in partes %}
+        <tr><td>{{ p.numero }}</td><td>{{ p.cliente }}</td><td>{{ p.provincia }}</td><td>{{ p.tipo }}</td><td><span class="estado {{ p.estado }}">{{ p.estado }}</span></td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Nuevo parte</h2>
+    <form method="post" action="/partes">
+      <label for="cliente">Cliente</label>
+      <input id="cliente" name="cliente" maxlength="60" required autocomplete="off">
+      <label for="provincia">Provincia</label>
+      <select id="provincia" name="provincia">{% for x in provincias %}<option>{{ x }}</option>{% endfor %}</select>
+      <label for="tipo">Tipo de seguro</label>
+      <select id="tipo" name="tipo">{% for x in tipos %}<option>{{ x }}</option>{% endfor %}</select>
+      <button>Registrar parte</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>

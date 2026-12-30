@@ -1,0 +1,42 @@
+# Azure paso a paso: material
+
+Los archivos que aparecen en la serie [Azure paso a paso](https://www.youtube.com/playlist?list=PLWHGQDVK-zK8), del canal [PowerOnAI Cloud](https://www.youtube.com/@PowerOnAICloud), listos para copiar.
+
+| N.º | Archivo | Qué es | Vídeo |
+|---|---|---|---|
+| 1 | [Portal de partes](01-publicar-web/portal-partes) y su [zip](01-publicar-web/portal-partes.zip) | Una web en Python (Flask) con una lista y un formulario, para publicarla en Azure App Service | |
+| 2 | [Partes en SQL](02-base-de-datos-sql/partes.sql) | Una tabla, diez filas y una consulta, para probar Azure SQL Database | |
+| 3 | [Página de tarifas](03-maquina-virtual/tarifas.sh) | Una página mínima para probar una máquina virtual con Linux: la crea y la sirve en el puerto 8080, sin instalar nada | |
+
+## Publicar el portal en App Service
+
+1. En la aplicación web, crea la variable de entorno `SCM_DO_BUILD_DURING_DEPLOYMENT` con el valor `true`. Así Azure instala lo que pide `requirements.txt`.
+2. Descarga `portal-partes.zip`: ábrelo aquí y pulsa **Download raw file**.
+3. Abre Cloud Shell, sube el zip y cambia los dos valores en mayúsculas:
+
+```bash
+az webapp deploy --name TU-APLICACION --resource-group TU-GRUPO --src-path portal-partes.zip --type zip
+```
+
+El portal no pide contraseña: quien tenga la dirección ve la lista y puede añadir partes. Úsalo solo para probar, sin datos de personas reales. Los partes nuevos se pierden cuando la web se reinicia.
+
+Si cambias el código, comprime lo que hay dentro de la carpeta, no la carpeta: `requirements.txt` tiene que quedar a la vista al abrir el zip.
+
+Para probarlo antes en tu equipo:
+
+```bash
+cd portal-partes
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+flask run
+```
+
+## Probar la base de datos
+
+Abre el editor de consultas de tu base en el portal, pega `partes.sql` y ejecuta cada bloque por separado: crear la tabla, cargar los datos y consultar.
+
+## Probar la máquina virtual
+
+Entra en el terminal de la máquina y pega `tarifas.sh` entero. Al final contesta con la página de tarifas. Sigue funcionando al cerrar el terminal, pero no después de reiniciar la máquina.
+
+El material se ofrece tal cual, sin garantía. [Volver a todas las series](../README.md).
