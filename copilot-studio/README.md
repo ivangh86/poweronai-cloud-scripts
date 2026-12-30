@@ -15,5 +15,7 @@ Los textos, documentos y fórmulas de la serie [Copilot Studio paso a paso](http
 | [07-flujo-con-aprobacion.md](07-flujo-con-aprobacion.md) | Orden de los pasos y textos de la aprobación | [Que tu jefe apruebe desde Teams](https://youtu.be/HvlclCPjeAI) |
 | [08-agente-que-trabaja-solo.md](08-agente-que-trabaja-solo.md) | Instrucciones y encargo del desencadenador | [¿Puede trabajar solo cuando llega un documento?](https://youtu.be/HUJQ0VQCulk) |
 | [documentos/examen-veinte-preguntas.csv](documentos/examen-veinte-preguntas.csv) | Las veinte preguntas con su respuesta esperada | [¿Cómo sé que contesta bien? Veinte preguntas de golpe](https://youtu.be/y3spCw4DPhY) |
+| [09-uso-del-equipo.md](09-uso-del-equipo.md) | Encargo por pasos y dominio permitido | [Un agente que maneja el ordenador por ti](https://youtu.be/gcAPV5gHc20) |
+| [10-memoria-y-capacidad.md](10-memoria-y-capacidad.md) | Instrucciones, capacidad y mensajes de prueba | [¿Puede un agente acordarse de ti?](https://youtu.be/hO4ogaGXI-U) |
 
 Cambia el nombre de la empresa, los contactos y las normas por los tuyos antes de usarlos.
