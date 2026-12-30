@@ -4,9 +4,9 @@ Los archivos que aparecen en la serie [Azure paso a paso](https://www.youtube.co
 
 | N.º | Archivo | Qué es | Vídeo |
 |---|---|---|---|
-| 1 | [Portal de partes](01-publicar-web/portal-partes) y su [zip](01-publicar-web/portal-partes.zip) | Una web en Python (Flask) con una lista y un formulario, para publicarla en Azure App Service | |
-| 2 | [Partes en SQL](02-base-de-datos-sql/partes.sql) | Una tabla, diez filas y una consulta, para probar Azure SQL Database | |
-| 3 | [Página de tarifas](03-maquina-virtual/tarifas.sh) | Una página mínima para probar una máquina virtual con Linux: la crea y la sirve en el puerto 8080, sin instalar nada | |
+| 1 | [Portal de partes](01-publicar-web/portal-partes) y su [zip](01-publicar-web/portal-partes.zip) | Una web en Python (Flask) con una lista y un formulario, para publicarla en Azure App Service | [Publica una web en Azure App Service sin administrar servidores](https://youtu.be/ODU8RAy_b_g) |
+| 2 | [Partes en SQL](02-base-de-datos-sql/partes.sql) | Una tabla, diez filas y una consulta, para probar Azure SQL Database | [Una base de datos SQL gratis en Azure, y qué pasa al llegar al límite](https://youtu.be/2ODNG9Isd0o) |
+| 3 | [Página de tarifas](03-maquina-virtual/tarifas.sh) | Una página mínima para probar una máquina virtual con Linux: la crea y la sirve en el puerto 8080, sin instalar nada | [Crea una máquina virtual en Azure sin abrirla a Internet](https://youtu.be/BKODH36HXio) |
 
 ## Publicar el portal en App Service
 
