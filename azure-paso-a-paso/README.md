@@ -7,6 +7,11 @@ Los archivos que aparecen en la serie [Azure paso a paso](https://www.youtube.co
 | 1 | [Portal de partes](01-publicar-web/portal-partes) y su [zip](01-publicar-web/portal-partes.zip) | Una web en Python (Flask) con una lista y un formulario, para publicarla en Azure App Service | [Publica una web en Azure App Service sin administrar servidores](https://youtu.be/ODU8RAy_b_g) |
 | 2 | [Partes en SQL](02-base-de-datos-sql/partes.sql) | Una tabla, diez filas y una consulta, para probar Azure SQL Database | [Una base de datos SQL gratis en Azure, y qué pasa al llegar al límite](https://youtu.be/2ODNG9Isd0o) |
 | 3 | [Página de tarifas](03-maquina-virtual/tarifas.sh) | Una página mínima para probar una máquina virtual con Linux: la crea y la sirve en el puerto 8080, sin instalar nada | [Crea una máquina virtual en Azure sin abrirla a Internet](https://youtu.be/BKODH36HXio) |
+| 4 | [Probar la conexión](04-reglas-de-red/probar-conexion.sh) | Pide la página de un servidor desde otra máquina de la red y espera cinco segundos, para saber si el tráfico llega | [¿Por qué no llego a mi servidor de Azure?](https://youtu.be/OeqCVr2sgm8) |
+| 5 | [Comprobar la salida a Internet](05-salida-a-internet/comprobar-salida.sh) | Prueba si una máquina con Ubuntu o Debian sale a Internet y con qué dirección | [¿Por qué mi máquina de Azure no sale a Internet?](https://youtu.be/XK0lcbLLyJc) |
+| 6 | [Comprobar actualizaciones](06-actualizar-servidores/comprobar-actualizaciones.sh) | Mira qué actualizaciones le faltan a una máquina virtual con Linux y, si se lo pides, las instala | [¿Quién actualiza mis servidores de Azure?](https://youtu.be/ZtzNc7MJp_s) |
+| 7 | [Desasignar una máquina](07-apagar-sin-pagar/desasignar.sh) | Enseña el estado de tus máquinas y desasigna la que elijas, para dejar de pagar su procesador y su memoria | [He apagado mi máquina virtual de Azure y me siguen cobrando](https://youtu.be/jEHeFn23T0k) |
+| 8 | [Fotos de partes](08-fotos-de-partes/fotos-partes.zip) y una [foto de sustitución](08-fotos-de-partes/sustituta/P-1001/toldo-granizo.jpg) | Ocho fotos generadas con IA, en una carpeta por parte, para probar Azure Storage; la novena tiene el mismo nombre que una de ellas, para probar a sobrescribirla | |
 
 ## Publicar el portal en App Service
 
