@@ -1,0 +1,5 @@
+// Cuándo ha fallado: peticiones con error 500, agrupadas de cinco en cinco minutos.
+requests
+| where resultCode == '500'
+| summarize errores = count() by bin(timestamp, 5m)
+| render columnchart

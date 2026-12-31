@@ -11,7 +11,10 @@ Los archivos que aparecen en la serie [Azure paso a paso](https://www.youtube.co
 | 5 | [Comprobar la salida a Internet](05-salida-a-internet/comprobar-salida.sh) | Prueba si una máquina con Ubuntu o Debian sale a Internet y con qué dirección | [¿Por qué mi máquina de Azure no sale a Internet?](https://youtu.be/XK0lcbLLyJc) |
 | 6 | [Comprobar actualizaciones](06-actualizar-servidores/comprobar-actualizaciones.sh) | Mira qué actualizaciones le faltan a una máquina virtual con Linux y, si se lo pides, las instala | [¿Quién actualiza mis servidores de Azure?](https://youtu.be/ZtzNc7MJp_s) |
 | 7 | [Desasignar una máquina](07-apagar-sin-pagar/desasignar.sh) | Enseña el estado de tus máquinas y desasigna la que elijas, para dejar de pagar su procesador y su memoria | [He apagado mi máquina virtual de Azure y me siguen cobrando](https://youtu.be/jEHeFn23T0k) |
-| 8 | [Fotos de partes](08-fotos-de-partes/fotos-partes.zip) y una [foto de sustitución](08-fotos-de-partes/sustituta/P-1001/toldo-granizo.jpg) | Ocho fotos generadas con IA, en una carpeta por parte, para probar Azure Storage; la novena tiene el mismo nombre que una de ellas, para probar a sobrescribirla | |
+| 8 | [Fotos de partes](08-fotos-de-partes/fotos-partes.zip) y una [foto de sustitución](08-fotos-de-partes/sustituta/P-1001/toldo-granizo.jpg) | Ocho fotos generadas con IA, en una carpeta por parte, para probar Azure Storage; la novena tiene el mismo nombre que una de ellas, para probar a sobrescribirla | [¿Para qué sirve una cuenta de almacenamiento de Azure?](https://youtu.be/XmjqsVYgWEo) y [He borrado un archivo en Azure: ¿se puede recuperar?](https://youtu.be/2pNdXb6Jik8) |
+| 9 | [Quién ha borrado qué](09-quien-ha-borrado/borrados.kql) | Consulta de Log Analytics: qué recursos se han borrado, cuándo y con qué cuenta | [¿Quién ha borrado mi recurso de Azure?](https://youtu.be/iVehKthqFLI) |
+| 10 | [Calculadora para Container Apps](10-contenedor-a-cero/calculadora.yaml) | La configuración que cambia la imagen de muestra por una calculadora, con su programa dentro | [Publica un contenedor en Azure que no gasta si nadie lo usa](https://youtu.be/Mxgw9t4TFIQ) |
+| 11 | Tres consultas: [qué ha fallado](11-buscar-el-fallo/que-ha-fallado.kql), [cuándo](11-buscar-el-fallo/cuando.kql) y [cuántas veces](11-buscar-el-fallo/cuantas-veces.kql) | Para buscar errores en los registros de Application Insights | [Tu web en Azure da error 500](https://youtu.be/sGvkaL3RF2w) |
 
 ## Publicar el portal en App Service
 
@@ -43,5 +46,13 @@ Abre el editor de consultas de tu base en el portal, pega `partes.sql` y ejecuta
 ## Probar la máquina virtual
 
 Entra en el terminal de la máquina y pega `tarifas.sh` entero. Al final contesta con la página de tarifas. Sigue funcionando al cerrar el terminal, pero no después de reiniciar la máquina.
+
+## Publicar la calculadora en Container Apps
+
+Crea antes la aplicación en el portal con la imagen de inicio rápido. Después, en Cloud Shell, sube `calculadora.yaml` y cambia los dos valores en mayúsculas:
+
+```bash
+az containerapp update --name TU-APLICACION --resource-group TU-GRUPO --yaml calculadora.yaml
+```
 
 El material se ofrece tal cual, sin garantía. [Volver a todas las series](../README.md).

@@ -1,0 +1,8 @@
+// Quién ha borrado qué. Se ejecuta en «Registros» del área de trabajo de Log Analytics.
+// Solo salen los borrados posteriores a activar la exportación del registro de actividad.
+// Mover un recurso a otro grupo también sale como «delete» en el grupo de origen: mira _ResourceId.
+AzureActivity
+| where OperationNameValue endswith "/delete"
+| where ActivityStatusValue in ("Success", "Succeeded")
+| project TimeGenerated, Caller, OperationNameValue, ResourceGroup, _ResourceId
+| order by TimeGenerated desc

@@ -1,0 +1,4 @@
+// Cuántas veces ha fallado. Cuenta operaciones y no filas: un mismo fallo puede dejar dos apuntes.
+exceptions
+| where type == 'KeyError'
+| summarize veces = dcount(operation_Id)

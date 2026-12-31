@@ -1,0 +1,5 @@
+// Qué ha fallado. Se ejecuta en «Registros» de Application Insights, en modo KQL.
+// Cambia KeyError por el tipo de excepción que busques, o quita esa línea para verlas todas.
+exceptions
+| where type == 'KeyError'
+| project timestamp, type, outerMessage
