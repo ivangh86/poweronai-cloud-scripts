@@ -17,6 +17,7 @@ Los archivos que aparecen en la serie [Azure paso a paso](https://www.youtube.co
 | 11 | Tres consultas: [qué ha fallado](11-buscar-el-fallo/que-ha-fallado.kql), [cuándo](11-buscar-el-fallo/cuando.kql) y [cuántas veces](11-buscar-el-fallo/cuantas-veces.kql) | Para buscar errores en los registros de Application Insights | [Tu web en Azure da error 500](https://youtu.be/sGvkaL3RF2w) |
 | 12 | [Web y almacén en Bicep](12-web-con-bicep/main.bicep) | Un plan gratuito, una web y una cuenta de almacenamiento con su contenedor, en 41 líneas | [Monta todo otra vez en Azure sin hacer clic, con Bicep](https://youtu.be/jg_DSNPvui0) |
 | 13 | [Enlace a un solo archivo](13-compartir-un-archivo/enlace.sh) | Crea un enlace de solo lectura que caduca, firmado con tu usuario, y anula los que se hayan escapado | [Comparte un archivo de Azure sin hacerlo público](https://youtu.be/w97CcQtUasU) |
+| 14 | [Entrar en la base sin contraseña](14-sin-contrasenas/identidad.sql) | Da de alta tu web en Azure SQL con su identidad administrada y los permisos justos | [Quita las contraseñas de tu web en Azure](https://youtu.be/-0UjfWGewb0) |
 
 ## Publicar el portal en App Service
 
@@ -77,5 +78,13 @@ bash enlace.sh anular TU-CUENTA TU-GRUPO
 ```
 
 Necesitas un rol de datos en la cuenta, como «Lector de datos de Storage Blob».
+
+## Quitar la contraseña de la base de datos
+
+Activa la identidad de tu web, cambia `TU-WEB` en `identidad.sql` y pégalo en el editor de consultas de tu base. Para un secreto que no puedas quitar, guárdalo en Key Vault y pon en la variable de la web solo su dirección:
+
+```text
+@Microsoft.KeyVault(VaultName=TU-ALMACEN;SecretName=TU-SECRETO)
+```
 
 El material se ofrece tal cual, sin garantía. [Volver a todas las series](../README.md).
