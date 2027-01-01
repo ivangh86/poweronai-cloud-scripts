@@ -15,6 +15,8 @@ Los archivos que aparecen en la serie [Azure paso a paso](https://www.youtube.co
 | 9 | [Quién ha borrado qué](09-quien-ha-borrado/borrados.kql) | Consulta de Log Analytics: qué recursos se han borrado, cuándo y con qué cuenta | [¿Quién ha borrado mi recurso de Azure?](https://youtu.be/iVehKthqFLI) |
 | 10 | [Calculadora para Container Apps](10-contenedor-a-cero/calculadora.yaml) | La configuración que cambia la imagen de muestra por una calculadora, con su programa dentro | [Publica un contenedor en Azure que no gasta si nadie lo usa](https://youtu.be/Mxgw9t4TFIQ) |
 | 11 | Tres consultas: [qué ha fallado](11-buscar-el-fallo/que-ha-fallado.kql), [cuándo](11-buscar-el-fallo/cuando.kql) y [cuántas veces](11-buscar-el-fallo/cuantas-veces.kql) | Para buscar errores en los registros de Application Insights | [Tu web en Azure da error 500](https://youtu.be/sGvkaL3RF2w) |
+| 12 | [Web y almacén en Bicep](12-web-con-bicep/main.bicep) | Un plan gratuito, una web y una cuenta de almacenamiento con su contenedor, en 41 líneas | [Monta todo otra vez en Azure sin hacer clic, con Bicep](PENDIENTE28) |
+| 13 | [Enlace a un solo archivo](13-compartir-un-archivo/enlace.sh) | Crea un enlace de solo lectura que caduca, firmado con tu usuario, y anula los que se hayan escapado | [Comparte un archivo de Azure sin hacerlo público](PENDIENTE08) |
 
 ## Publicar el portal en App Service
 
@@ -54,5 +56,26 @@ Crea antes la aplicación en el portal con la imagen de inicio rápido. Después
 ```bash
 az containerapp update --name TU-APLICACION --resource-group TU-GRUPO --yaml calculadora.yaml
 ```
+
+## Montar la web con Bicep
+
+Cambia antes los nombres `app-ensayo-albora` y `stalboraensayo`: el del almacén es único en todo Azure. Sube `main.bicep` a Cloud Shell, crea un grupo de ensayo, mira qué cambiaría y aplícalo:
+
+```bash
+az group create -n TU-GRUPO -l spaincentral
+az deployment group what-if -g TU-GRUPO -f main.bicep
+az deployment group create -g TU-GRUPO -f main.bicep -c
+```
+
+## Compartir un solo archivo
+
+Sube `enlace.sh` a Cloud Shell. Crea un enlace de solo lectura que caduca a los 15 minutos, o corta todos los que estén firmados con usuarios de esa cuenta:
+
+```bash
+bash enlace.sh crear TU-CUENTA TU-CONTENEDOR carpeta/archivo.jpg
+bash enlace.sh anular TU-CUENTA TU-GRUPO
+```
+
+Necesitas un rol de datos en la cuenta, como «Lector de datos de Storage Blob».
 
 El material se ofrece tal cual, sin garantía. [Volver a todas las series](../README.md).
