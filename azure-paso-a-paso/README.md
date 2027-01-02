@@ -19,6 +19,7 @@ Los archivos que aparecen en la serie [Azure paso a paso](https://www.youtube.co
 | 13 | [Enlace a un solo archivo](13-compartir-un-archivo/enlace.sh) | Crea un enlace de solo lectura que caduca, firmado con tu usuario, y anula los que se hayan escapado | [Comparte un archivo de Azure sin hacerlo público](https://youtu.be/w97CcQtUasU) |
 | 14 | [Entrar en la base sin contraseña](14-sin-contrasenas/identidad.sql) | Da de alta tu web en Azure SQL con su identidad administrada y los permisos justos | [Quita las contraseñas de tu web en Azure](https://youtu.be/-0UjfWGewb0) |
 | 15 | [Página de tarifas en dos servidores](15-dos-servidores/servidor.sh) | Deja la página como servicio en cada máquina, dice qué servidor te atiende y trae otra página que pregunta cada segundo | [¿Y si se cae un servidor? Reparte el trabajo entre dos en Azure](https://youtu.be/IIkZCwjAST8) |
+| 16 | [Página de tarifas para un simulacro](16-simulacro/tarifas-servicio.sh) | Deja la página como servicio y apunta la hora cada minuto, para medir cuántos datos se pierden al restaurar | [Copia de seguridad de un servidor en Azure, y la prueba de que se restaura](https://youtu.be/VyHmQYHPMbA) |
 
 ## Publicar el portal en App Service
 
@@ -91,5 +92,13 @@ Activa la identidad de tu web, cambia `TU-WEB` en `identidad.sql` y pégalo en e
 ## Repartir el trabajo entre dos servidores
 
 En cada máquina Ubuntu, abre «Ejecutar comando», elige `RunShellScript` y pega `servidor.sh` entero. Tiene que acabar en `active` y el nombre de la máquina. La página queda en el puerto 8080 y arranca sola al encender. Con el equilibrador delante, abre `/comprobar.html` para ver quién contesta cada segundo.
+
+## Ensayar una recuperación
+
+En una máquina Ubuntu, abre «Ejecutar comando», elige `RunShellScript` y pega `tarifas-servicio.sh` entero. Al final contesta con la página, que queda en el puerto 8080 y arranca sola al encender. Cada minuto se añade una línea a `latido.txt`: en la máquina recuperada, la última línea te dice hasta dónde llegan los datos.
+
+```bash
+tail -n 3 /srv/tarifas/latido.txt
+```
 
 El material se ofrece tal cual, sin garantía. [Volver a todas las series](../README.md).
