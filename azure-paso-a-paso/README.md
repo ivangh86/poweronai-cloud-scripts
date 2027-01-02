@@ -19,7 +19,7 @@ Los archivos que aparecen en la serie [Azure paso a paso](https://www.youtube.co
 | 13 | [Enlace a un solo archivo](13-compartir-un-archivo/enlace.sh) | Crea un enlace de solo lectura que caduca, firmado con tu usuario, y anula los que se hayan escapado | [Comparte un archivo de Azure sin hacerlo público](https://youtu.be/w97CcQtUasU) |
 | 14 | [Entrar en la base sin contraseña](14-sin-contrasenas/identidad.sql) | Da de alta tu web en Azure SQL con su identidad administrada y los permisos justos | [Quita las contraseñas de tu web en Azure](https://youtu.be/-0UjfWGewb0) |
 | 15 | [Página de tarifas en dos servidores](15-dos-servidores/servidor.sh) | Deja la página como servicio en cada máquina, dice qué servidor te atiende y trae otra página que pregunta cada segundo | [¿Y si se cae un servidor? Reparte el trabajo entre dos en Azure](https://youtu.be/IIkZCwjAST8) |
-| 16 | [Página de tarifas para un simulacro](16-simulacro/tarifas-servicio.sh) | Deja la página como servicio y apunta la hora cada minuto, para medir cuántos datos se pierden al restaurar | [Copia de seguridad de un servidor en Azure, y la prueba de que se restaura](https://youtu.be/VyHmQYHPMbA) |
+| 16 | [Página de tarifas para un simulacro](16-simulacro/tarifas-servicio.sh) | Deja la página como servicio y apunta la hora cada minuto, para medir cuántos datos se pierden al restaurar | [Copia de seguridad de un servidor en Azure, y la prueba de que se restaura](https://youtu.be/VyHmQYHPMbA) y [Ensaya la caída de una región de Azure sin tocar tu servidor](https://youtu.be/hft-wTPCiyM) |
 
 ## Publicar el portal en App Service
 
